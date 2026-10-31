@@ -1,10 +1,10 @@
 {
-  "versionCode": 379,
-  "versionName": "1.0.378",
-  "releaseNotes": "### What's New in v1.0.378:\n\n• Fixed Abbreviations Expansion: Resolved an in-band annotation inversion issue (`da1` ON, `da0` OFF) that prevented abbreviations (such as 'Dr.', 'Mr.', 'St.') from being expanded by the speech engine.\n• Protected Dotted Abbreviation Pauses: Ensured sentence boundary and pause processing does not split dotted abbreviations (e.g. 'Dr. Smith'), keeping tokens intact for the synthesizer dictionary.\n• Longest-Match Dictionary Precedence: Multi-word dictionary entries at the same position now prioritize the longest match first (e.g. 'New York' over 'New').\n• Special Symbols & Punctuation Alignment: Copyright (©), Registered (®), and Trademark (™) are now recognized as punctuation rather than emoji, respecting punctuation verbosity levels (silent under None, spoken from Some up).\n• Plain Emoji Names: Cleaned up emoji readings to verbalize natural descriptions without the repetitive 'emoji' prefix and improved skin-tone modifier descriptions.\n• Hardened OTA Update Pipeline: Verified, safe self-cleaning update downloader and installer with full FileProvider path compatibility across all Android versions.",
-  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.378.apk",
-  "fileSize": 54585260,
-  "sha256": "5c3677d346b1e65fcfcde3279f0af6170122c84492799bdd9bc3971b5a42cb75",
+  "versionCode": 380,
+  "versionName": "1.0.379",
+  "releaseNotes": "### What's New in v1.0.379:\n\n• 16-Bit Audio Saturation (Pops & Crackles Resolved): Clamped 32-bit synthesizer samples to 16-bit bounds instead of wrapping on overflow, completely eliminating mid-sentence clicks, pops, and crackle on capitalized acronyms and high-pitch vowels.\n• Punctuation Handling & Intonation: Custom punctuation now preserves number signs (-, %, $), recognizes Unicode minus, and preserves natural pause intervals and sentence intonation for colons, semicolons, and question marks.\n• Dedicated Number Reading Voice: Added a dedicated Number Reading Voice option (Automatic, Primary Eloquence, or Secondary Language Profile) with pinned routing for consistent multi-engine speech.\n• Settings Alignment & Controls: Exposed clock time reading, SSML stripping, heteronym toggle, and Low Latency mode directly on the main screen, syncing dynamically on return from submenus.\n• Multilingual Performance: Added prefetching and chunking for secondary TTS engines to eliminate stutter during rapid language switches.",
+  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.379.apk",
+  "fileSize": 54581164,
+  "sha256": "f65fde52a7aef31715fe83080a8ede3567080e55b0dc96ba5b394f433e0aaf65",
   "mandatory": false,
-  "publishedAt": "2026-10-13T14:30:00Z"
+  "publishedAt": "2026-10-31T08:35:00Z"
 }
