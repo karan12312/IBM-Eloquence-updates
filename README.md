@@ -4,43 +4,37 @@ Official distribution repository and OTA update manifest host for **IBM Eloquenc
 
 ---
 
-## 🚀 Latest Release: v1.0.379 (Build 380)
+## 🚀 Latest Release: v1.0.380 (Build 381)
 
-* **Release Date:** October 31, 2026
+* **Release Date:** December 1, 2026
 * **Package Name:** `com.karan.eloquence`
-* **Direct Download:** [IBM Eloquence_1.0.379.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.379.apk)
-* **File Size:** 52.05 MB (54,581,164 bytes)
-* **SHA-256 Checksum:** `f65fde52a7aef31715fe83080a8ede3567080e55b0dc96ba5b394f433e0aaf65`
+* **Direct Download:** [IBM Eloquence_1.0.380.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.380.apk)
+* **File Size:** 52.01 MB (54,531,819 bytes)
+* **SHA-256 Checksum:** `f002b707102d7a1ebdb070b9ad5327902025ec60d6ec2839af84926bec5f978c`
 
 ---
 
-## 📋 What's New in v1.0.379
+## 📋 What's New in v1.0.380
 
-### 1. 16-Bit Audio Saturation (Pops & Crackles Resolved)
-* **Eliminated Sign-Flip Overflow:** Replaced integer truncation with true 16-bit saturation in the native synthesizer output (`stb_sendSamplesToUser`). High-energy glottal pulses, loud vowels at elevated pitches, and capitalized spelled acronyms (e.g., "NASA", "IBM", "FBI") no longer overflow ±32,767 or produce sign-flipped clicking, pop artifacts, or crackle.
-* **Tested & Verified Baseline:** Measured on physical test devices with clean high-frequency baseline drop from -27 dBFS back to natural noise floor (-48 dBFS), maintaining 100% byte-identical audio for in-range waveforms.
+### 1. Settings Launch & Backup Restore Crash Fix
+* **Self-Healing Preference Reads:** Guarded `SharedPreferences` readers against `ClassCastException` mismatches (such as integer `precise_speed` entries), automatically repairing corrupted preference types back to their expected schema.
+* **Typed Precise Speed Backup:** Backup JSON export/import now preserves `precise_speed` as `Float` and `unlock_precise_speed` explicitly across both `core` and legacy `extra_preferences`.
 
-### 2. Punctuation Handling & Intonation Preservation
-* **Preserved Number Signs:** Custom punctuation mode now builds reliably from baseline presets so signs attached to numbers (`-5`, `50%`, `$5`) are never unintentionally dropped.
-* **Intact Clause Pauses & Rising Tone:** Sentence punctuation (`:`, `;`, `!`, `?`) keeps clause boundaries and rising pitch questions intact in Most/All verbosity settings.
-* **Unicode Minus:** Full support for Unicode minus symbol across all punctuation presets.
+### 2. Multi-Engine, Direct Boot & Gemini Reliability
+* **Direct Boot Temp Cache & Engine Sync:** Added device-protected temp cache fallback/cleanup and synchronized secondary TTS binder calls (`SecondaryTtsPool`), plus shutdown-safe prefetch handling in `MixedLanguageRenderer`.
+* **Null-Safe Dialogs & Resource Cleanup:** Guarded background `TextToSpeech` voice probes across profile/rule dialogs, removed unsafe non-null assertions in Gemini/auto-switch components, and ensured OkHttp responses and `AudioTrack` resources close cleanly.
 
-### 3. Dedicated Number Reading Voice
-* **Dedicated Number Switcher:** Introduced Number Reading Voice configuration (Automatic, Primary Eloquence, or Secondary Language Profile), replacing legacy separate emoji/punctuation selector confusion.
-* **Pinned Routing:** Pinned speech chunks prevent secondary engines from stealing numbers during mixed-language synthesis.
+### 3. Special Content Voice Routing (`Punctuation Reading Voice`)
+* **Configurable Punctuation Routing:** Added Punctuation Reading Voice configuration (**Automatic (Natural Flow)**, Primary Eloquence, or a dedicated language profile) alongside Number Reading Voice for mixed-language speech.
 
-### 4. Settings UI & Speech Engine Alignment
-* **Direct Engine Feature Controls:** Direct toggles added for Clock Time reading, SSML stripping, heteronym correction, voice switching mode, and Low Latency Mode on the main dashboard.
-* **Dynamic Resume Synchronization:** Main screen reloads settings cleanly on resume to reflect submenu modifications and instant preview updates.
-
-### 5. Multilingual Engine Optimization
-* **Secondary Engine Prefetching:** Low-latency chunking and prefetching for secondary TTS pieces to deliver smooth language handoffs without stutter.
+### 4. Complete Crash Diagnostics
+* **Full Fatal Stack Capture:** P1 crash reports now capture complete `AndroidRuntime` fatal crash blocks (`FATAL EXCEPTION`, `Caused by:`, and obfuscated frames) belonging to `com.karan.eloquence` while filtering out other apps.
 
 ---
 
 ## 📲 How to Install / Update
 
-1. Download [`IBM Eloquence_1.0.379.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.379.apk).
+1. Download [`IBM Eloquence_1.0.380.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.380.apk).
 2. Open the APK on your Android device and confirm installation.
 3. If updating from within the app, navigate to **Settings > Check for Updates** to trigger the built-in OTA updater.
 
@@ -52,11 +46,11 @@ Verify the integrity of your downloaded APK using SHA-256:
 
 ```bash
 # Linux / macOS
-sha256sum "IBM Eloquence_1.0.379.apk"
+sha256sum "IBM Eloquence_1.0.380.apk"
 
 # Windows PowerShell
-Get-FileHash -Path "IBM Eloquence_1.0.379.apk" -Algorithm SHA256
+Get-FileHash -Path "IBM Eloquence_1.0.380.apk" -Algorithm SHA256
 ```
 
 Expected hash:
-`f65fde52a7aef31715fe83080a8ede3567080e55b0dc96ba5b394f433e0aaf65`
+`f002b707102d7a1ebdb070b9ad5327902025ec60d6ec2839af84926bec5f978c`

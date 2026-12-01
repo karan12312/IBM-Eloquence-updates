@@ -1,10 +1,10 @@
 {
-  "versionCode": 380,
-  "versionName": "1.0.379",
-  "releaseNotes": "### What's New in v1.0.379:\n\n• 16-Bit Audio Saturation (Pops & Crackles Resolved): Clamped 32-bit synthesizer samples to 16-bit bounds instead of wrapping on overflow, completely eliminating mid-sentence clicks, pops, and crackle on capitalized acronyms and high-pitch vowels.\n• Punctuation Handling & Intonation: Custom punctuation now preserves number signs (-, %, $), recognizes Unicode minus, and preserves natural pause intervals and sentence intonation for colons, semicolons, and question marks.\n• Dedicated Number Reading Voice: Added a dedicated Number Reading Voice option (Automatic, Primary Eloquence, or Secondary Language Profile) with pinned routing for consistent multi-engine speech.\n• Settings Alignment & Controls: Exposed clock time reading, SSML stripping, heteronym toggle, and Low Latency mode directly on the main screen, syncing dynamically on return from submenus.\n• Multilingual Performance: Added prefetching and chunking for secondary TTS engines to eliminate stutter during rapid language switches.",
-  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.379.apk",
-  "fileSize": 54581164,
-  "sha256": "f65fde52a7aef31715fe83080a8ede3567080e55b0dc96ba5b394f433e0aaf65",
+  "versionCode": 381,
+  "versionName": "1.0.380",
+  "releaseNotes": "### What's New in v1.0.380:\n\n• Settings & Backup Restore Crash Fix: Fixed a startup ClassCastException in Settings caused by integer precise_speed values after backup restore, and added self-healing preference getters plus typed backup export/import for precise speed settings.\n• Secondary TTS & Mixed-Language Stability: Hardened Direct Boot temp cache fallback, per-engine binder synchronization, prefetch executor shutdown handling, and Gemini HTTP/AudioTrack lifecycle cleanup.\n• Punctuation Reading Voice Routing: Added Special Content Voice Routing for punctuation alongside numbers (Automatic natural flow, Primary Eloquence, or a selected language profile).\n• Improved Crash Diagnostics: P1 diagnostic reports now preserve complete AndroidRuntime fatal stack traces (including Caused by: lines) for com.karan.eloquence.",
+  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.380.apk",
+  "fileSize": 54531819,
+  "sha256": "f002b707102d7a1ebdb070b9ad5327902025ec60d6ec2839af84926bec5f978c",
   "mandatory": false,
-  "publishedAt": "2026-10-31T08:35:00Z"
+  "publishedAt": "2026-12-01T14:48:00Z"
 }
