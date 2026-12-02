@@ -1,10 +1,10 @@
 {
-  "versionCode": 381,
-  "versionName": "1.0.380",
-  "releaseNotes": "### What's New in v1.0.380:\n\n• Settings & Backup Restore Crash Fix: Fixed a startup ClassCastException in Settings caused by integer precise_speed values after backup restore, and added self-healing preference getters plus typed backup export/import for precise speed settings.\n• Secondary TTS & Mixed-Language Stability: Hardened Direct Boot temp cache fallback, per-engine binder synchronization, prefetch executor shutdown handling, and Gemini HTTP/AudioTrack lifecycle cleanup.\n• Punctuation Reading Voice Routing: Added Special Content Voice Routing for punctuation alongside numbers (Automatic natural flow, Primary Eloquence, or a selected language profile).\n• Improved Crash Diagnostics: P1 diagnostic reports now preserve complete AndroidRuntime fatal stack traces (including Caused by: lines) for com.karan.eloquence.",
-  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.380.apk",
+  "versionCode": 382,
+  "versionName": "1.0.381",
+  "releaseNotes": "### What's New in v1.0.381:\n\n• Full Stop Pause Fix (Punctuation None/Off): Fixed punctuation normalization and Auto Language Switch boundary guards so full stops are no longer spoken aloud (including padded dividers, isolated dots, and periods after silenced quotes, brackets, or emojis), while preserving natural pauses, decimals, ellipses, and single-character navigation.\n• Plus Sign Speech Fix: Preserved meaningful plus symbols (such as File Manager +, File Manager+, C++, fullwidth ＋, and ➕) so Eloquence speaks \"plus\" even when punctuation level is set to None or Off, while keeping inline arithmetic and +country phone numbers intact.\n• Standalone Quote Silencing: Removed isolated/delimiter single and double quotes (such as 'photo.jpg' or \"photo.jpg\") before engine synthesis under None, Off, and Some punctuation levels while keeping word-internal apostrophes (such as \"don't\") natural.",
+  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.381.apk",
   "fileSize": 54531819,
-  "sha256": "f002b707102d7a1ebdb070b9ad5327902025ec60d6ec2839af84926bec5f978c",
+  "sha256": "7881271ed66a9ffe73cca507d7c65d79caec3dad5dbd4ee7dca043538c9e9e7e",
   "mandatory": false,
-  "publishedAt": "2026-12-01T14:48:00Z"
+  "publishedAt": "2026-12-02T15:49:00Z"
 }
