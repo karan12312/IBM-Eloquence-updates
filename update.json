@@ -1,10 +1,10 @@
 {
-  "versionCode": 382,
-  "versionName": "1.0.381",
-  "releaseNotes": "### What's New in v1.0.381:\n\n• Full Stop Pause Fix (Punctuation None/Off): Fixed punctuation normalization and Auto Language Switch boundary guards so full stops are no longer spoken aloud (including padded dividers, isolated dots, and periods after silenced quotes, brackets, or emojis), while preserving natural pauses, decimals, ellipses, and single-character navigation.\n• Plus Sign Speech Fix: Preserved meaningful plus symbols (such as File Manager +, File Manager+, C++, fullwidth ＋, and ➕) so Eloquence speaks \"plus\" even when punctuation level is set to None or Off, while keeping inline arithmetic and +country phone numbers intact.\n• Standalone Quote Silencing: Removed isolated/delimiter single and double quotes (such as 'photo.jpg' or \"photo.jpg\") before engine synthesis under None, Off, and Some punctuation levels while keeping word-internal apostrophes (such as \"don't\") natural.",
-  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.381.apk",
+  "versionCode": 383,
+  "versionName": "1.0.382",
+  "releaseNotes": "### What's New in v1.0.382:\n\n• Interruption & Stop Race Fix: Eliminated false synthesis error reports (ending=ERROR) when TalkBack or the Android TTS framework cancels an utterance before onStop() reaches the Binder thread, and prevented duplicate native stop() calls per interrupted request.\n• Secondary Voice Warmup Reliability: Isolated background language-profile warmup latches from active speech stops, serialized per-engine warmups so multiple Google TTS profiles no longer contend on a single timeout, deduplicated startup warmup and OTA heartbeat scheduling, and stopped logging false-positive warmup success on timeouts or errors.\n• Lower Per-Utterance Overhead & Smoother Playback: Cached voice preset and volume state on the engine to avoid redundant JNI reconfiguration on every utterance (including empty silence/flush requests), and tuned AudioSink lead cushioning to reduce short-utterance underruns.",
+  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.382.apk",
   "fileSize": 54531819,
-  "sha256": "7881271ed66a9ffe73cca507d7c65d79caec3dad5dbd4ee7dca043538c9e9e7e",
+  "sha256": "0d75ea7749b4e14c09c583c209a59ba4d11a5e370d887dfd16f23cbb1566989d",
   "mandatory": false,
-  "publishedAt": "2026-12-02T15:49:00Z"
+  "publishedAt": "2026-12-04T11:52:00Z"
 }
