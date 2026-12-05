@@ -4,35 +4,34 @@ Official distribution repository and OTA update manifest host for **IBM Eloquenc
 
 ---
 
-## 🚀 Latest Release: v1.0.382 (Build 383)
+## 🚀 Latest Release: v1.0.383 (Build 384)
 
-* **Release Date:** December 4, 2026
+* **Release Date:** December 5, 2026
 * **Package Name:** `com.karan.eloquence`
-* **Direct Download:** [IBM Eloquence_1.0.382.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.382.apk)
+* **Direct Download:** [IBM Eloquence_1.0.383.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.383.apk)
 * **File Size:** 52.01 MB (54,531,819 bytes)
-* **SHA-256 Checksum:** `0d75ea7749b4e14c09c583c209a59ba4d11a5e370d887dfd16f23cbb1566989d`
+* **SHA-256 Checksum:** `1540aca7c7d62ae56958085e48eb6f0220dc8dad358580849c401d70bd6348d8`
 
 ---
 
-## 📋 What's New in v1.0.382
+## 📋 What's New in v1.0.383
 
-### 1. Interruption & Stop-Cancellation Race Fix
-* **Clean Cancellation Classification:** When TalkBack or Android's `TextToSpeechService` stops its `SynthesisCallback` before `onStop()` reaches our Binder thread, the request is now classified as `STOPPED` rather than `ERROR`.
-* **Idempotent Native Stop Handling:** Deduplicated `EvvEngine.stop()` calls across `onStop()`, the synthesis pump loop, and cleanup paths so interrupted utterances trigger a single native stop.
+### 1. Framework Callback Stop-Race Fix
+* **Stop State Detection:** `AudioRoutingHelper.isCallbackStopped()` and `SafeSynthesisCallback.hasFinished()` now detect Android `PlaybackSynthesisCallback` cancellation (`mStatusCode == STOPPED`) even when `hasFinished()` is still `false` and `onStop()` has not yet reached the Binder thread.
+* **Accurate Sink & Cleanup Handling:** Fixed `EvvTtsService.finishSink()` ignoring `sink.finish()` failures, fixed `AudioSink.finish()` for buffered tiny tails, suppressed spurious early-end error logs on callback aborts in `EloquenceRenderer`, and initialized `stopToken` to `-1`.
 
-### 2. Secondary TTS Warmup & Startup Stability
-* **Isolated Warmup Latches & Accurate Logs:** `SecondaryTtsPool.stop()` no longer cancels background profile warmup latches during primary speech interruptions, and `"voice data pre-warmed into RAM"` is only logged when a valid WAV warmup completes.
-* **Sequential Per-Engine Warmup & Single-Init Guards:** Profiles sharing the same secondary TTS engine warm sequentially rather than racing on a single timeout, and duplicate startup warmups and OTA heartbeat schedules between `Application.onCreate()` and `EvvTtsService.onCreate()` are eliminated.
+### 2. DAC Keep-Alive Idle Churn Fix
+* **Clean Disabled Lifecycle:** `DacKeepAliveManager` no longer registers `AudioRecordingCallback` or logs keep-alive releases when `dacKeepAlive` is disabled, and only logs active releases when a keep-alive `AudioTrack` exists.
 
-### 3. Per-Utterance Overhead & Playback Cushioning
-* **Voice/Volume Caching & Empty-Request Fast Path:** Cached the active voice shape and volume percent in `EvvEngine` and short-circuited blank flush requests before engine reconfiguration, cutting redundant JNI calls.
-* **Underrun Cushioning:** Raised `AudioSink.MIN_LEAD_MS` from 60 ms to 85 ms to provide a full slice of buffer margin at 48 kHz.
+### 3. Diagnostic Telemetry & Context Retention
+* **Self-Contained `KEY EVENTS`:** `SYNTH_EXIT ending=ERROR` now logs `stage=...` and `rc=...` (plus `nativeRc` when applicable).
+* **Preserved Failure Context:** Raised `AppLogger` in-memory capacity to 20,000 entries with current-session disk recovery in `getLogsSince`, and added bounded in-memory `KEY EVENT CONTEXT` snapshots (60 entries) for errors and stalls in `DiagnosticReport`.
 
 ---
 
 ## 📲 How to Install / Update
 
-1. Download [`IBM Eloquence_1.0.382.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.382.apk).
+1. Download [`IBM Eloquence_1.0.383.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.383.apk).
 2. Open the APK on your Android device and confirm installation.
 3. If updating from within the app, navigate to **Settings > Check for Updates** to trigger the built-in OTA updater.
 
@@ -44,11 +43,11 @@ Verify the integrity of your downloaded APK using SHA-256:
 
 ```bash
 # Linux / macOS
-sha256sum "IBM Eloquence_1.0.382.apk"
+sha256sum "IBM Eloquence_1.0.383.apk"
 
 # Windows PowerShell
-Get-FileHash -Path "IBM Eloquence_1.0.382.apk" -Algorithm SHA256
+Get-FileHash -Path "IBM Eloquence_1.0.383.apk" -Algorithm SHA256
 ```
 
 Expected hash:
-`0d75ea7749b4e14c09c583c209a59ba4d11a5e370d887dfd16f23cbb1566989d`
+`1540aca7c7d62ae56958085e48eb6f0220dc8dad358580849c401d70bd6348d8`
