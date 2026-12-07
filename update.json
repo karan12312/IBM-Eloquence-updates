@@ -1,10 +1,10 @@
 {
-  "versionCode": 384,
-  "versionName": "1.0.383",
-  "releaseNotes": "### What's New in v1.0.383:\n\n• Framework Callback Stop-Race Fix: Detected Android PlaybackSynthesisCallback stop state (mStatusCode == STOPPED) even before hasFinished() flips or onStop() reaches the Binder thread, fixed finishSink() ignoring sink.finish() failures, eliminated spurious piece-early error logs during callback aborts, and initialized stopToken to -1.\n• DAC Keep-Alive Idle Churn Fix: Avoided registering AudioRecordingCallback or emitting misleading keep-alive release logs when dacKeepAlive is disabled.\n• Richer Diagnostic Telemetry & Context Retention: Added failure stage and return-code metadata (stage/rc) to SYNTH_EXIT ending=ERROR events, expanded in-memory log retention to 20,000 entries with evicted current-session disk recovery, and preserved 60-entry tail context snapshots around key errors/stalls in DiagnosticReport.",
-  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.383.apk",
+  "versionCode": 385,
+  "versionName": "1.0.384",
+  "releaseNotes": "### What's New in v1.0.384:\n\n• Secondary Engine Cancellation & Prefetch Fix: Handled InterruptedException cleanly in SecondaryTtsPool without false error logs or cooldowns on speech interruption, and scoped MixedLanguageRenderer prefetch cancellation per request ID so cancelled tasks cannot emit spurious \"produced no audio\" warnings.\n• Audio Look-Ahead & Underrun Accuracy: Increased AudioSink look-ahead lead (115–160ms) to absorb transient read jitter on battery-constrained devices, and suppressed false AudioTrack underrun warnings on intentionally stopped requests.\n• Voice Cache Optimization: Scoped post-utterance voice cache invalidation to utterances actually containing backtick commands when eloquenceCommands is enabled, eliminating redundant applyVoice() and setVolumePercent() JNI calls on normal speech.\n• Diagnostic Log Timestamp Fix: Fixed frozen negative offsets on evicted same-session log entries by falling back cleanly when monotonic nanos are unavailable and persisting elapsedRealtimeNanos in PersistentLogStore.",
+  "apkUrl": "https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.384.apk",
   "fileSize": 54531819,
-  "sha256": "1540aca7c7d62ae56958085e48eb6f0220dc8dad358580849c401d70bd6348d8",
+  "sha256": "24ed3d0afdb9592ed3fbf9db975a34a8a585145ea649f43407166e645d29b20a",
   "mandatory": false,
-  "publishedAt": "2026-12-05T05:54:00Z"
+  "publishedAt": "2026-12-07T18:03:00Z"
 }

@@ -4,34 +4,38 @@ Official distribution repository and OTA update manifest host for **IBM Eloquenc
 
 ---
 
-## 🚀 Latest Release: v1.0.383 (Build 384)
+## 🚀 Latest Release: v1.0.384 (Build 385)
 
-* **Release Date:** December 5, 2026
+* **Release Date:** December 7, 2026
 * **Package Name:** `com.karan.eloquence`
-* **Direct Download:** [IBM Eloquence_1.0.383.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.383.apk)
+* **Direct Download:** [IBM Eloquence_1.0.384.apk](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.384.apk)
 * **File Size:** 52.01 MB (54,531,819 bytes)
-* **SHA-256 Checksum:** `1540aca7c7d62ae56958085e48eb6f0220dc8dad358580849c401d70bd6348d8`
+* **SHA-256 Checksum:** `24ed3d0afdb9592ed3fbf9db975a34a8a585145ea649f43407166e645d29b20a`
 
 ---
 
-## 📋 What's New in v1.0.383
+## 📋 What's New in v1.0.384
 
-### 1. Framework Callback Stop-Race Fix
-* **Stop State Detection:** `AudioRoutingHelper.isCallbackStopped()` and `SafeSynthesisCallback.hasFinished()` now detect Android `PlaybackSynthesisCallback` cancellation (`mStatusCode == STOPPED`) even when `hasFinished()` is still `false` and `onStop()` has not yet reached the Binder thread.
-* **Accurate Sink & Cleanup Handling:** Fixed `EvvTtsService.finishSink()` ignoring `sink.finish()` failures, fixed `AudioSink.finish()` for buffered tiny tails, suppressed spurious early-end error logs on callback aborts in `EloquenceRenderer`, and initialized `stopToken` to `-1`.
+### 1. Secondary Engine Cancellation & Prefetch Fix
+* **Clean Interruption Handling:** `SecondaryTtsPool` now catches `InterruptedException` explicitly across `awaitPendingStop()`, `getEngine()`, and `synthesizeOnce()`, returning a cancelled outcome instead of logging false `[ERROR]` traces or cooling down healthy engines when speech is interrupted.
+* **Request-Scoped Prefetch Guards:** `MixedLanguageRenderer` tracks per-request cancellation (`isRequestStopped(reqId)`) and clears pooled worker interrupt state cleanly between tasks, preventing superseded prefetch tasks from warning `"produced no audio"` or retrying alternates after a new utterance starts.
 
-### 2. DAC Keep-Alive Idle Churn Fix
-* **Clean Disabled Lifecycle:** `DacKeepAliveManager` no longer registers `AudioRecordingCallback` or logs keep-alive releases when `dacKeepAlive` is disabled, and only logs active releases when a keep-alive `AudioTrack` exists.
+### 2. Audio Look-Ahead Cushion & Underrun Accuracy
+* **Jitter Cushion:** Increased `AudioSink` look-ahead pacing bounds (`MIN_LEAD_MS = 115ms`, `LEAD_MS = 160ms`, hardware offset `+70ms`) to absorb transient `READ_SLOW` scheduling/GC jitter on battery-optimized devices without hurting stop responsiveness.
+* **Accurate Telemetry:** Resolved `Ending.STOPPED` prior to querying `AudioRoutingHelper.getUnderrunCount()` in `EvvTtsService` so user-stopped requests do not emit false `AudioTrack underrun count` warnings.
 
-### 3. Diagnostic Telemetry & Context Retention
-* **Self-Contained `KEY EVENTS`:** `SYNTH_EXIT ending=ERROR` now logs `stage=...` and `rc=...` (plus `nativeRc` when applicable).
-* **Preserved Failure Context:** Raised `AppLogger` in-memory capacity to 20,000 entries with current-session disk recovery in `getLogsSince`, and added bounded in-memory `KEY EVENT CONTEXT` snapshots (60 entries) for errors and stalls in `DiagnosticReport`.
+### 3. Voice Cache Optimization (`eloquenceCommands`)
+* **Eliminated Redundant JNI Resets:** `EvvTtsService` now invalidates `EvvEngine` voice/prosody caches after an utterance only when `eloquenceCommands` is enabled **and** the utterance actually contains a backtick (`` ` ``), preventing unnecessary `applyVoice()` and `setVolumePercent()` calls on every normal TalkBack label.
+
+### 4. Diagnostic Log Timestamp & Persistence Fix
+* **Restored Offset Fallback:** `AppLogger.LogEntry.formatLine()` checks `elapsedRealtimeNanos > 0L` before computing `(elapsedRealtimeNanos - processStartNano)`, eliminating frozen negative offsets (`t=+-...ms`) on disk-restored entries from the active session.
+* **Monotonic Nano Persistence:** `PersistentLogStore` persists `elapsedRealtimeNanos` alongside backward-compatible 9-field decoding.
 
 ---
 
 ## 📲 How to Install / Update
 
-1. Download [`IBM Eloquence_1.0.383.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.383.apk).
+1. Download [`IBM Eloquence_1.0.384.apk`](https://github.com/karan12312/IBM-Eloquence-updates/raw/main/IBM%20Eloquence_1.0.384.apk).
 2. Open the APK on your Android device and confirm installation.
 3. If updating from within the app, navigate to **Settings > Check for Updates** to trigger the built-in OTA updater.
 
@@ -43,11 +47,11 @@ Verify the integrity of your downloaded APK using SHA-256:
 
 ```bash
 # Linux / macOS
-sha256sum "IBM Eloquence_1.0.383.apk"
+sha256sum "IBM Eloquence_1.0.384.apk"
 
 # Windows PowerShell
-Get-FileHash -Path "IBM Eloquence_1.0.383.apk" -Algorithm SHA256
+Get-FileHash -Path "IBM Eloquence_1.0.384.apk" -Algorithm SHA256
 ```
 
 Expected hash:
-`1540aca7c7d62ae56958085e48eb6f0220dc8dad358580849c401d70bd6348d8`
+`24ed3d0afdb9592ed3fbf9db975a34a8a585145ea649f43407166e645d29b20a`
